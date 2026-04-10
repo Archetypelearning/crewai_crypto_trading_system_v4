@@ -1,0 +1,64 @@
+Metadata-Version: 2.4
+Name: crewai-crypto-trading-system-v4
+Version: 0.4.0
+Summary: Advanced crypto trading research workflow with Streamlit monitoring
+Requires-Python: <3.14,>=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: streamlit>=1.44.0
+Requires-Dist: typer>=0.12.3
+Requires-Dist: pydantic>=2.7.0
+Requires-Dist: pydantic-settings>=2.3.4
+Requires-Dist: python-dotenv>=1.0.1
+Requires-Dist: pandas>=2.2.2
+Requires-Dist: numpy>=1.26.4
+Requires-Dist: requests>=2.32.0
+Requires-Dist: rich>=13.7.1
+Requires-Dist: altair>=5.0.0
+
+# CrewAI Crypto Trading System v4
+
+Advanced research and monitoring workflow with:
+
+- setup/environment agent
+- research, technical screening, trade planning, risk, and execution stages
+- Binance **toggle** with graceful skip when disabled or keys are missing
+- Streamlit dashboard with:
+  - colored agent statuses
+  - agent-to-agent flow
+  - per-agent completion summaries
+  - execution decisions
+  - likely price-range visualization for each suggested trade
+- mock-first mode for easy local runs
+
+## Quick start
+
+```powershell
+python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -e .
+Copy-Item .env.example .env
+streamlit run ui_app.py
+```
+
+The default `.env.example` uses `LLM_MODE=mock`, so it runs without OpenAI or Ollama.
+
+## CLI
+
+```powershell
+python main.py prepare
+python main.py daily
+```
+
+## Binance behavior
+
+- `BINANCE_ENABLED=false` → exchange step is skipped.
+- `BINANCE_ENABLED=true` but keys missing → exchange step is skipped with a warning.
+- `BINANCE_ENABLED=true` and keys present → the gateway becomes active.
+
+By default this starter keeps trading in `paper` mode.
+
+## Notes
+
+This is a research/monitoring scaffold, not production trading software.
